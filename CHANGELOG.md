@@ -87,6 +87,14 @@ breaking changes, so it no longer matches the bundled Apache ECharts version (st
   (for example setting theme text colours in `OnAfterRenderAsync`) had relied on that second
   `initChart` and lost those changes. After initialisation the chart now compares the serialised
   options with what it drew, and redraws once if they differ.
+- **Codacy findings cleared in code.** Constructors and methods that used optional parameters now have
+  explicit overloads (`LinearGradient`, `RadialGradient`, `GeoMapDefinition`, `ExternalDataSource`,
+  `ExternalDataSourceRef`, `ChartGroup.UpdateAsync`, `EChartBase.UpdateAsync`), so code compiled against
+  the earlier versions keeps working. Source that skipped an optional argument by name, such as
+  `new ExternalDataSource("url", path: "x")`, must set the property instead:
+  `new ExternalDataSource("url") { Path = "x" }`.
+- `SeriesData<T1, T2>` and `SeriesData<T1, T2, T3>` implement `IEquatable<T>` with `==` and `!=`.
+- Serializing an undefined `FontWeight` value throws a `JsonException` instead of writing an invalid document.
 
 ## [6.1.35] - 2026-11-03
 
