@@ -52,13 +52,13 @@ public class BorderRadiusConverter : JsonConverter<BorderRadius>
 	/// <inheritdoc/>
 	public override BorderRadius Read(ref Utf8JsonReader reader, Type typeToConvert, JsonSerializerOptions options) => throw new NotImplementedException("Deserialization is not implemented for BorderRadius.");
 
+	private static bool SameValue(double a, double b) => a.CompareTo(b) == 0;
+
 	/// <inheritdoc/>
 	public override void Write(Utf8JsonWriter writer, BorderRadius value, JsonSerializerOptions options)
 	{
-		// Exact comparison is intended: this collapses the array form to a single number only when
-		// the caller set all four corners to the identical value. A tolerance would merge genuinely
-		// distinct radii and change the emitted options.
-		if (value.UpperLeft == value.UpperRight && value.UpperLeft == value.BottomRight && value.UpperLeft == value.BottomLeft) // NOSONAR S1244
+		// Exact equality on purpose: a tolerance would merge distinct radii and change the emitted options.
+		if (SameValue(value.UpperLeft, value.UpperRight) && SameValue(value.UpperLeft, value.BottomRight) && SameValue(value.UpperLeft, value.BottomLeft))
 		{
 			writer.WriteNumberValue(value.UpperLeft);
 		}

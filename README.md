@@ -187,7 +187,7 @@ options.Series = new()
 ```
 
 **Advanced features:**
-- Paths: `new ExternalDataSource("url", path: "data.items")` (dot-separated own properties, `[n]` for array items; not evaluated as JavaScript)
+- Paths: `new ExternalDataSource("url") { Path = "data.items" }` (dot-separated own properties, `[n]` for array items; not evaluated as JavaScript)
 - Post-load transformations: `AfterLoad = JavascriptFunction.Registered("name")` (see [JavaScript Functions](#4-javascript-functions))
 - Custom fetch options: headers, credentials, policies
 

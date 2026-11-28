@@ -9,19 +9,31 @@ namespace PanoramicData.ECharts;
 /// </summary>
 public class ExternalDataSourceRef
 {
+	/// <summary>Creates an <see cref="ExternalDataSourceRef"/> from an <see cref="ExternalDataSource"/> instance, referencing the whole fetched object.</summary>
+	/// <param name="dataSource">The external data source to reference.</param>
+	public ExternalDataSourceRef(ExternalDataSource dataSource) : this(dataSource, null)
+	{
+	}
+
 	/// <summary>Creates an <see cref="ExternalDataSourceRef"/> from an <see cref="ExternalDataSource"/> instance.</summary>
 	/// <param name="dataSource">The external data source to reference.</param>
 	/// <param name="path">Optional dot-separated path to a property within the fetched data object, such as <c>nodes</c> or <c>items[0].values</c>. Only own properties are followed; it is not evaluated as JavaScript.</param>
-	public ExternalDataSourceRef(ExternalDataSource dataSource, string? path = null)
+	public ExternalDataSourceRef(ExternalDataSource dataSource, string? path)
 	{
 		FetchId = dataSource.FetchId;
 		Path = path;
 	}
 
+	/// <summary>Creates an <see cref="ExternalDataSourceRef"/> from a fetch identifier string, referencing the whole fetched object.</summary>
+	/// <param name="fetchId">The unique identifier of the external data source.</param>
+	public ExternalDataSourceRef(string fetchId) : this(fetchId, null)
+	{
+	}
+
 	/// <summary>Creates an <see cref="ExternalDataSourceRef"/> from a fetch identifier string.</summary>
 	/// <param name="fetchId">The unique identifier of the external data source.</param>
 	/// <param name="path">Optional dot-separated path to a property within the fetched data object, such as <c>nodes</c> or <c>items[0].values</c>. Only own properties are followed; it is not evaluated as JavaScript.</param>
-	public ExternalDataSourceRef(string fetchId, string? path = null)
+	public ExternalDataSourceRef(string fetchId, string? path)
 	{
 		FetchId = fetchId;
 		Path = path;

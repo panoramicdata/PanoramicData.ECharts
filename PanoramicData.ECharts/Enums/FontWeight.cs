@@ -46,52 +46,31 @@ public class FontWeightConverter : JsonConverter<FontWeight>
 	/// <inheritdoc/>
 	public override FontWeight Read(ref Utf8JsonReader reader, Type typeToConvert, JsonSerializerOptions options) => throw new NotImplementedException("Deserialization is not implemented for FontWeight.");
 
+	private static readonly Dictionary<FontWeight, string> CssValues = new()
+	{
+		[FontWeight.Normal] = "normal",
+		[FontWeight.Bold] = "bold",
+		[FontWeight.Bolder] = "bolder",
+		[FontWeight.Lighter] = "lighter",
+		[FontWeight.Thin100] = "100",
+		[FontWeight.ExtraLight200] = "200",
+		[FontWeight.Light300] = "300",
+		[FontWeight.Normal400] = "400",
+		[FontWeight.Medium500] = "500",
+		[FontWeight.SemiBold600] = "600",
+		[FontWeight.Bold700] = "700",
+		[FontWeight.ExtraBold800] = "800",
+		[FontWeight.Black900] = "900",
+	};
+
 	/// <inheritdoc/>
 	public override void Write(Utf8JsonWriter writer, FontWeight value, JsonSerializerOptions options)
 	{
-		switch (value)
+		if (!CssValues.TryGetValue(value, out var css))
 		{
-			case FontWeight.Normal:
-				writer.WriteStringValue("normal");
-				break;
-			case FontWeight.Bold:
-				writer.WriteStringValue("bold");
-				break;
-			case FontWeight.Bolder:
-				writer.WriteStringValue("bolder");
-				break;
-			case FontWeight.Lighter:
-				writer.WriteStringValue("lighter");
-				break;
-
-			case FontWeight.Thin100:
-				writer.WriteStringValue("100");
-				break;
-			case FontWeight.ExtraLight200:
-				writer.WriteStringValue("200");
-				break;
-			case FontWeight.Light300:
-				writer.WriteStringValue("300");
-				break;
-			case FontWeight.Normal400:
-				writer.WriteStringValue("400");
-				break;
-			case FontWeight.Medium500:
-				writer.WriteStringValue("500");
-				break;
-			case FontWeight.SemiBold600:
-				writer.WriteStringValue("600");
-				break;
-			case FontWeight.Bold700:
-				writer.WriteStringValue("700");
-				break;
-			case FontWeight.ExtraBold800:
-				writer.WriteStringValue("800");
-				break;
-			case FontWeight.Black900:
-				writer.WriteStringValue("900");
-				break;
+			throw new JsonException($"Unsupported {nameof(FontWeight)} value '{value}'.");
 		}
 
+		writer.WriteStringValue(css);
 	}
 }

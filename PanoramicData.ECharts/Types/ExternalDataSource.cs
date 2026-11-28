@@ -19,14 +19,48 @@ public class ExternalDataSource
 		Url = url;
 	}
 
-	/// <summary>Creates an <see cref="ExternalDataSource"/> with a URL and optional configuration.</summary>
+	/// <summary>Creates an <see cref="ExternalDataSource"/> with a URL and a fetch mode.</summary>
+	/// <param name="url">The URL of the data source.</param>
+	/// <param name="fetchAs">How to interpret the fetched data.</param>
+	public ExternalDataSource(string url, ExternalDataFetchAs fetchAs) : this(url, fetchAs, null, null, null, null)
+	{
+	}
+
+	/// <summary>Creates an <see cref="ExternalDataSource"/> with a URL, a fetch mode and a data path.</summary>
+	/// <param name="url">The URL of the data source.</param>
+	/// <param name="fetchAs">How to interpret the fetched data.</param>
+	/// <param name="path">Optional path to a property within the returned JSON.</param>
+	public ExternalDataSource(string url, ExternalDataFetchAs fetchAs, string? path) : this(url, fetchAs, path, null, null, null)
+	{
+	}
+
+	/// <summary>Creates an <see cref="ExternalDataSource"/> with a URL, a fetch mode, a data path and fetch options.</summary>
+	/// <param name="url">The URL of the data source.</param>
+	/// <param name="fetchAs">How to interpret the fetched data.</param>
+	/// <param name="path">Optional path to a property within the returned JSON.</param>
+	/// <param name="options">Optional fetch options (headers, method, etc.).</param>
+	public ExternalDataSource(string url, ExternalDataFetchAs fetchAs, string? path, FetchOptions? options) : this(url, fetchAs, path, options, null, null)
+	{
+	}
+
+	/// <summary>Creates an <see cref="ExternalDataSource"/> with a URL, a fetch mode, a data path, fetch options and an after-load function.</summary>
+	/// <param name="url">The URL of the data source.</param>
+	/// <param name="fetchAs">How to interpret the fetched data.</param>
+	/// <param name="path">Optional path to a property within the returned JSON.</param>
+	/// <param name="options">Optional fetch options (headers, method, etc.).</param>
+	/// <param name="afterLoad">Optional registered JavaScript function (see <see cref="JavascriptFunction.Registered"/>) to transform data after loading.</param>
+	public ExternalDataSource(string url, ExternalDataFetchAs fetchAs, string? path, FetchOptions? options, JavascriptFunction? afterLoad) : this(url, fetchAs, path, options, afterLoad, null)
+	{
+	}
+
+	/// <summary>Creates an <see cref="ExternalDataSource"/> with a URL and full configuration.</summary>
 	/// <param name="url">The URL of the data source.</param>
 	/// <param name="fetchAs">How to interpret the fetched data.</param>
 	/// <param name="path">Optional path to a property within the returned JSON.</param>
 	/// <param name="options">Optional fetch options (headers, method, etc.).</param>
 	/// <param name="afterLoad">Optional registered JavaScript function (see <see cref="JavascriptFunction.Registered"/>) to transform data after loading.</param>
 	/// <param name="fetchId">Optional unique identifier; auto-generated if not provided.</param>
-	public ExternalDataSource(string url, ExternalDataFetchAs fetchAs = ExternalDataFetchAs.Json, string? path = null, FetchOptions? options = null, JavascriptFunction? afterLoad = null, string? fetchId = null)
+	public ExternalDataSource(string url, ExternalDataFetchAs fetchAs, string? path, FetchOptions? options, JavascriptFunction? afterLoad, string? fetchId)
 	{
 		FetchId = fetchId ?? EChartBase.GenerateRandomId();
 		Url = url;

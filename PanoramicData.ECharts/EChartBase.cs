@@ -317,7 +317,7 @@ public abstract class EChartBase : ComponentBase, IAsyncDisposable
 	/// <remarks>
 	/// <para>
 	/// This method clears the chart's visual content while keeping the ECharts instance alive.
-	/// The chart can be repopulated with new data using <see cref="UpdateAsync"/>.
+	/// The chart can be repopulated with new data using <see cref="UpdateAsync()"/>.
 	/// </para>
 	/// <para>
 	/// This is useful when you want to temporarily hide chart content or prepare for
@@ -356,7 +356,13 @@ public abstract class EChartBase : ComponentBase, IAsyncDisposable
 	/// - Invoking JavaScript interop to update the chart in the browser
 	/// </para>
 	/// </remarks>
-	public abstract Task UpdateAsync(bool executeDataLoader = true);
+	public abstract Task UpdateAsync(bool executeDataLoader);
+
+	/// <summary>
+	/// Updates the chart with current options, executing the data loader first.
+	/// </summary>
+	/// <returns>A <see cref="Task"/> representing the asynchronous update operation.</returns>
+	public Task UpdateAsync() => UpdateAsync(true);
 
 	/// <summary>
 	/// Serializes the chart options, map definitions, and external data sources to JSON.
@@ -434,7 +440,7 @@ public abstract class EChartBase : ComponentBase, IAsyncDisposable
 			return cachedJsonOpts;
 		}
 
-		var jsonOpts = new JsonSerializerOptions
+		var serializerOptions = new JsonSerializerOptions
 		{
 			PropertyNamingPolicy = JsonNamingPolicy.CamelCase,
 			DefaultIgnoreCondition = JsonIgnoreCondition.WhenWritingNull,
@@ -443,30 +449,32 @@ public abstract class EChartBase : ComponentBase, IAsyncDisposable
 #endif
 		};
 
-		jsonOpts.Converters.Add(new DateOnlyJsonConverter());
-		jsonOpts.Converters.Add(new DateTimeJsonConverter());
-		jsonOpts.Converters.Add(new DateTimeOffsetJsonConverter());
-		jsonOpts.Converters.Add(new SeriesDataConverterFactory());
+		serializerOptions.Converters.Add(new DateOnlyJsonConverter());
+		serializerOptions.Converters.Add(new DateTimeJsonConverter());
+		serializerOptions.Converters.Add(new DateTimeOffsetJsonConverter());
+		serializerOptions.Converters.Add(new SeriesDataConverterFactory());
 
 		// register extra JSON converters if needed
 		if (JsonConverters != null)
 		{
 			foreach (var converter in JsonConverters)
 			{
-				jsonOpts.Converters.Add(converter);
+				serializerOptions.Converters.Add(converter);
 			}
 		}
 
 		// register the special converter for external data source fetches
-		jsonOpts.Converters.Add(new ExternalDataSourceConverter());
-		jsonOpts.Converters.Add(new ExternalDataSourceRefConverter());
+		serializerOptions.Converters.Add(new ExternalDataSourceConverter());
+		serializerOptions.Converters.Add(new ExternalDataSourceRefConverter());
 
 		// store the json opts for re-use later on
-		if (CacheJsonSerializerOptions && cachedJsonOpts == null)
+		if (CacheJsonSerializerOptions)
 		{
-			cachedJsonOpts = jsonOpts;
+			CacheSerializerOptions(serializerOptions);
 		}
 
-		return jsonOpts;
+		return serializerOptions;
 	}
+
+	private static void CacheSerializerOptions(JsonSerializerOptions serializerOptions) => cachedJsonOpts ??= serializerOptions;
 }

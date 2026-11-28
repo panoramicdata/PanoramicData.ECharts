@@ -13,9 +13,9 @@ internal class ObjectTypeClassGenerator
 		this.objectType = objectType;
 
 		string dir = outputDir;
-		if (objectType.TypeGroup.Contains("Series"))
+		if (objectType.TypeGroup.Contains("Series", StringComparison.Ordinal))
 		{
-			var idx = objectType.Name.IndexOf("Series");
+			var idx = objectType.Name.IndexOf("Series", StringComparison.Ordinal);
 			if (idx > 0)
 			{
 				var seriesName = objectType.Name[0..idx];

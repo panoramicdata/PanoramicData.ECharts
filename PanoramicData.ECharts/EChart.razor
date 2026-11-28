@@ -9,8 +9,8 @@
 
 @code {
 
-	private bool _chartInitialized = false;
-	private bool _chartInitializing = false;
+	private bool _chartInitialized;
+	private bool _chartInitializing;
 	private ChartOptions? _previousOptions;
 
 	protected override async Task OnParametersSetAsync()
@@ -126,7 +126,7 @@
 		}
 	}
 
-	public override async Task UpdateAsync(bool executeDataLoader = true)
+	public override async Task UpdateAsync(bool executeDataLoader)
 	{
 		if (executeDataLoader && DataLoader.HasDelegate)
 		{

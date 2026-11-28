@@ -9,7 +9,7 @@ namespace PanoramicData.ECharts;
 /// <typeparam name="T1">The type of the first data value.</typeparam>
 /// <typeparam name="T2">The type of the second data value.</typeparam>
 /// <typeparam name="T3">The type of the third data value.</typeparam>
-public struct SeriesData<T1, T2, T3>
+public struct SeriesData<T1, T2, T3> : IEquatable<SeriesData<T1, T2, T3>>
 {
 	/// <summary>Creates a <see cref="SeriesData{T1, T2, T3}"/> with three values.</summary>
 	/// <param name="value1">The first value.</param>
@@ -30,6 +30,24 @@ public struct SeriesData<T1, T2, T3>
 
 	/// <summary>Gets or sets the third data value.</summary>
 	public T3? Value3 { get; set; }
+
+	/// <inheritdoc/>
+	public readonly bool Equals(SeriesData<T1, T2, T3> other)
+		=> EqualityComparer<T1?>.Default.Equals(Value1, other.Value1)
+		&& EqualityComparer<T2?>.Default.Equals(Value2, other.Value2)
+		&& EqualityComparer<T3?>.Default.Equals(Value3, other.Value3);
+
+	/// <inheritdoc/>
+	public override readonly bool Equals(object? obj) => obj is SeriesData<T1, T2, T3> other && Equals(other);
+
+	/// <inheritdoc/>
+	public override readonly int GetHashCode() => HashCode.Combine(Value1, Value2, Value3);
+
+	/// <summary>Determines whether two <see cref="SeriesData{T1, T2, T3}"/> values are equal.</summary>
+	public static bool operator ==(SeriesData<T1, T2, T3> left, SeriesData<T1, T2, T3> right) => left.Equals(right);
+
+	/// <summary>Determines whether two <see cref="SeriesData{T1, T2, T3}"/> values differ.</summary>
+	public static bool operator !=(SeriesData<T1, T2, T3> left, SeriesData<T1, T2, T3> right) => !left.Equals(right);
 }
 
 /// <summary>JSON converter for <see cref="SeriesData{T1, T2, T3}"/> that serializes as a three-element JSON array.</summary>

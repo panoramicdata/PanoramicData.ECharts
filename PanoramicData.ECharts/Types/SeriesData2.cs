@@ -8,7 +8,7 @@ namespace PanoramicData.ECharts;
 /// </summary>
 /// <typeparam name="T1">The type of the first data value.</typeparam>
 /// <typeparam name="T2">The type of the second data value.</typeparam>
-public struct SeriesData<T1, T2>
+public struct SeriesData<T1, T2> : IEquatable<SeriesData<T1, T2>>
 {
 	/// <summary>Creates a <see cref="SeriesData{T1, T2}"/> with two values.</summary>
 	/// <param name="value1">The first value.</param>
@@ -24,6 +24,23 @@ public struct SeriesData<T1, T2>
 
 	/// <summary>Gets or sets the second data value.</summary>
 	public T2? Value2 { get; set; }
+
+	/// <inheritdoc/>
+	public readonly bool Equals(SeriesData<T1, T2> other)
+		=> EqualityComparer<T1?>.Default.Equals(Value1, other.Value1)
+		&& EqualityComparer<T2?>.Default.Equals(Value2, other.Value2);
+
+	/// <inheritdoc/>
+	public override readonly bool Equals(object? obj) => obj is SeriesData<T1, T2> other && Equals(other);
+
+	/// <inheritdoc/>
+	public override readonly int GetHashCode() => HashCode.Combine(Value1, Value2);
+
+	/// <summary>Determines whether two <see cref="SeriesData{T1, T2}"/> values are equal.</summary>
+	public static bool operator ==(SeriesData<T1, T2> left, SeriesData<T1, T2> right) => left.Equals(right);
+
+	/// <summary>Determines whether two <see cref="SeriesData{T1, T2}"/> values differ.</summary>
+	public static bool operator !=(SeriesData<T1, T2> left, SeriesData<T1, T2> right) => !left.Equals(right);
 }
 
 /// <summary>JSON converter for <see cref="SeriesData{T1, T2}"/> that serializes as a two-element JSON array.</summary>

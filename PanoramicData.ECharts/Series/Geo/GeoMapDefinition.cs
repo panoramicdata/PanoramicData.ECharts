@@ -7,32 +7,52 @@ namespace PanoramicData.ECharts;
 /// </summary>
 public class GeoMapDefinition : IMapDefinition
 {
+	/// <summary>Creates a GeoJSON map definition from a raw JSON string, without special areas.</summary>
+	public GeoMapDefinition(string name, string geoData) : this(name, geoData, null)
+	{
+	}
+
 	/// <summary>Creates a GeoJSON map definition from a raw JSON string.</summary>
-	public GeoMapDefinition(string name, string geoData, object? specialAreas = null)
+	public GeoMapDefinition(string name, string geoData, object? specialAreas)
 	{
 		Name = name;
 		GeoJson = geoData;
 		SpecialAreas = specialAreas;
+	}
+
+	/// <summary>Creates a GeoJSON map definition from a parsed GeoJSON object, without special areas.</summary>
+	public GeoMapDefinition(string name, object geoData) : this(name, geoData, null)
+	{
 	}
 
 	/// <summary>Creates a GeoJSON map definition from a parsed GeoJSON object.</summary>
-	public GeoMapDefinition(string name, object geoData, object? specialAreas = null)
+	public GeoMapDefinition(string name, object geoData, object? specialAreas)
 	{
 		Name = name;
 		GeoJson = geoData;
 		SpecialAreas = specialAreas;
 	}
 
+	/// <summary>Creates a GeoJSON map definition from an external data source, without special areas.</summary>
+	public GeoMapDefinition(string name, ExternalDataSource dataSource) : this(name, dataSource, null)
+	{
+	}
+
 	/// <summary>Creates a GeoJSON map definition from an external data source.</summary>
-	public GeoMapDefinition(string name, ExternalDataSource dataSource, object? specialAreas = null)
+	public GeoMapDefinition(string name, ExternalDataSource dataSource, object? specialAreas)
 	{
 		Name = name;
 		GeoJson = new ExternalDataSourceRef(dataSource);
 		SpecialAreas = specialAreas;
 	}
 
+	/// <summary>Creates a GeoJSON map definition from an external data source reference, without special areas.</summary>
+	public GeoMapDefinition(string name, ExternalDataSourceRef dataSource) : this(name, dataSource, null)
+	{
+	}
+
 	/// <summary>Creates a GeoJSON map definition from an external data source reference.</summary>
-	public GeoMapDefinition(string name, ExternalDataSourceRef dataSource, object? specialAreas = null)
+	public GeoMapDefinition(string name, ExternalDataSourceRef dataSource, object? specialAreas)
 	{
 		Name = name;
 		GeoJson = dataSource;
