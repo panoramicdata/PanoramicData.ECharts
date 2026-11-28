@@ -28,5 +28,9 @@
   "scripts": {
     "test": "echo \"Error: no test specified\" && exit 1"
   },
-  "description": ""
+  "description": "",
+  "browserslist": [
+    "defaults",
+    "not op_mini all"
+  ]
 }

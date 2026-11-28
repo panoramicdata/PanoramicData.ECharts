@@ -54,7 +54,7 @@ while ($elapsed -lt $timeout) {
         }
     }
     catch {
-        # Not ready yet
+        Write-Verbose "Server not ready yet: $($_.Exception.Message)"
     }
     
     Start-Sleep -Seconds 2
