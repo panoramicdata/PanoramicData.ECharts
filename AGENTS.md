@@ -82,8 +82,8 @@ This is PanoramicData.ECharts (Vizor ECharts), a Blazor component library that p
 ### Project Tracking and Documentation
 
 #### Master Plan Maintenance
-- **Location**: `MASTER_PLAN.md` (root) and `docs/PHASE_*.md` files
-- **Current Status**: ECharts 6.0 upgrade in progress (see MASTER_PLAN.md)
+- **Location**: the master plan (repository root) and `docs/PHASE_*.md` files
+- **Current Status**: ECharts 6.0 upgrade in progress (see the master plan)
 
 #### Session Documentation Requirements
 When completing work in a session, update both of these, and say in the summary if one does not apply:
@@ -94,7 +94,7 @@ When completing work in a session, update both of these, and say in the summary 
    - Add results, findings, or artifacts created
    - Update completion criteria
 
-2. **Master Plan** (`MASTER_PLAN.md`)
+2. **Master Plan** (the master plan)
    - Update phase status in the Phase Summary table
    - Update "Current Progress" section
    - Move completed items from "In Progress" to "Completed"
@@ -104,8 +104,8 @@ When completing work in a session, update both of these, and say in the summary 
 #### Documentation Update Checklist
 At the end of each significant work session:
 - [ ] Updated relevant `docs/PHASE_*.md` file(s)
-- [ ] Updated `MASTER_PLAN.md` Phase Summary table
-- [ ] Updated `MASTER_PLAN.md` Current Progress section
+- [ ] Updated the master plan Phase Summary table
+- [ ] Updated the master plan Current Progress section
 - [ ] Updated `.slnx` file "Project Planning" solution items (if phase documents added/modified)
 - [ ] Committed changes with descriptive message
 - [ ] Verified links between documents are correct
@@ -125,14 +125,14 @@ At the end of each significant work session:
   - Result: [outcome] achieved
   - Artifacts: File.cs created
 
- # In MASTER_PLAN.md
+ # In the master plan
 | 11 | Build and Package | ? Complete | 2-3 hours | [PHASE_11](docs/PHASE_11_BUILD_AND_PACKAGE.md) |
 ```
 
 #### Commit Message Format
 When updating documentation:
 ```
-Update MASTER_PLAN and Phase X: [Brief description of completion]
+Update the master plan and Phase X: [Brief description of completion]
 
 - Completed [task name]
 - Updated status to [new status]
