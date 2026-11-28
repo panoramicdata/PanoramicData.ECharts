@@ -8,8 +8,8 @@ internal sealed class CSharpCodeWriter : IDisposable
 {
 	private readonly StreamWriter writer;
 
-	private int indentLevel = 0;
-	private bool currentLineIsIndented = false;
+	private int indentLevel;
+	private bool currentLineIsIndented;
 
 	private readonly int indentCharCount = 1;
 	private readonly char indentChar = '\t';
@@ -84,7 +84,6 @@ internal sealed class CSharpCodeWriter : IDisposable
 	public void Dispose()
 	{
 		writer.Dispose();
-		GC.SuppressFinalize(this);
 	}
 
 	public void OpenBrace()

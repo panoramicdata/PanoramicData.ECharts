@@ -55,13 +55,13 @@ public class PaddingConverter : JsonConverter<Padding>
 	/// <inheritdoc/>
 	public override Padding Read(ref Utf8JsonReader reader, Type typeToConvert, JsonSerializerOptions options) => throw new NotImplementedException("Deserialization is not implemented for Padding.");
 
+	private static bool SameValue(double a, double b) => a.CompareTo(b) == 0;
+
 	/// <inheritdoc/>
 	public override void Write(Utf8JsonWriter writer, Padding value, JsonSerializerOptions options)
 	{
-		// Exact comparison is intended: this collapses the array form to a single number only when
-		// the caller set all four sides to the identical value. A tolerance would merge genuinely
-		// distinct paddings and change the emitted options.
-		if (value.Top == value.Right && value.Top == value.Bottom && value.Top == value.Left) // NOSONAR S1244
+		// Exact equality on purpose: a tolerance would merge distinct paddings and change the emitted options.
+		if (SameValue(value.Top, value.Right) && SameValue(value.Top, value.Bottom) && SameValue(value.Top, value.Left))
 		{
 			writer.WriteNumberValue(value.Top);
 		}

@@ -13,6 +13,14 @@ internal class TypeCollection
 
 	public TypeCollection()
 	{
+		RegisterGlobalEnums();
+		RegisterMoreGlobalEnums();
+		RegisterComponentEnums();
+		RegisterSeriesEnums();
+	}
+
+	private void RegisterGlobalEnums()
+	{
 		AddMappedEnumType(new MappedEnumType("align", typeof(HorizontalAlign)));
 		AddMappedEnumType(new MappedEnumType("animationEasing", typeof(AnimationEasing)));
 		AddMappedEnumType(new MappedEnumType("animationEasingUpdate", typeof(AnimationEasing)));
@@ -39,6 +47,10 @@ internal class TypeCollection
 		AddMappedEnumType(new MappedEnumType("icon", typeof(Icon)));
 		AddMappedEnumType(new MappedEnumType("legendType", typeof(LegendType)));
 		AddMappedEnumType(new MappedEnumType("lineCoordinateSystem", typeof(LineCoordinateSystem)));
+	}
+
+	private void RegisterMoreGlobalEnums()
+	{
 		AddMappedEnumType(new MappedEnumType("lineType", typeof(LineType)));
 		AddMappedEnumType(new MappedEnumType("nameLocation", typeof(NameLocation)));
 		AddMappedEnumType(new MappedEnumType("orient", typeof(Orient)));
@@ -65,30 +77,25 @@ internal class TypeCollection
 		AddMappedEnumType(new MappedEnumType("triggerOn", typeof(TriggerOn)));
 		AddMappedEnumType(new MappedEnumType("treeLayout", typeof(TreeLayout)));
 		AddMappedEnumType(new MappedEnumType("verticalAlign", typeof(VerticalAlign)));
+	}
 
-
-
+	private void RegisterComponentEnums()
+	{
 		AddMappedEnumType(new MappedEnumType("type", typeof(LineType)), "lineStyle");
 		AddMappedEnumType(new MappedEnumType("type", typeof(LegendType)), "legend");
 		AddMappedEnumType(new MappedEnumType("type", typeof(ImageType)), "saveAsImage");
 		AddMappedEnumType(new MappedEnumType("type", typeof(AxisPointerType)), "axisPointer");
 		AddMappedEnumType(new MappedEnumType("type", typeof(MarkPointType)), "markPointData");
-
 		AddMappedEnumType(new MappedEnumType("cap", typeof(LineCap)), "lineStyle", "crossStyle", "ParallelSeriesData");
 		AddMappedEnumType(new MappedEnumType("join", typeof(LineJoin)), "lineStyle", "crossStyle", "ParallelSeriesData");
-
 		AddMappedEnumType(new MappedEnumType("order", typeof(TooltipOrder)), "tooltip");
 		AddMappedEnumType(new MappedEnumType("renderMode", typeof(TooltipRenderMode)), "tooltip");
 		AddMappedEnumType(new MappedEnumType("trigger", typeof(TooltipTrigger)), "tooltip");
-
 		AddMappedEnumType(new MappedEnumType("position", typeof(TopOrBottom)), "xAxis");
 		AddMappedEnumType(new MappedEnumType("shape", typeof(RadarShape)), "radar");
-
 		AddMappedEnumType(new MappedEnumType("status", typeof(AxisPointerStatus)), "axisPointer");
 		AddMappedEnumType(new MappedEnumType("symbol", typeof(AxisLineSymbol)), "axisLine");
-
 		AddMappedEnumType(new MappedEnumType("alignTo", typeof(LabelAlignTo)), "label");
-
 		AddMappedEnumType(new MappedEnumType("selectorPosition", typeof(StartOrEnd)), "legend");
 		AddMappedEnumType(new MappedEnumType("position", typeof(StartOrEnd)), "dayLabel");
 		AddMappedEnumType(new MappedEnumType("position", typeof(StartOrEnd)), "monthLabel");
@@ -98,35 +105,27 @@ internal class TypeCollection
 		AddMappedEnumType(new MappedEnumType("controlPosition", typeof(LeftOrRight)), "timeline");
 		AddMappedEnumType(new MappedEnumType("layout", typeof(HorizontalOrVertical)), "parallel");
 		AddMappedEnumType(new MappedEnumType("position", typeof(LabelPosition)), "label", "upperLabel");
-
 		AddMappedEnumType(new MappedEnumType("seriesIndex", typeof(MultiIndex)), "brush");
 		AddMappedEnumType(new MappedEnumType("geoIndex", typeof(MultiIndex)), "brush");
 		AddMappedEnumType(new MappedEnumType("xAxisIndex", typeof(MultiIndex)), "brush", "dataZoom");
 		AddMappedEnumType(new MappedEnumType("yAxisIndex", typeof(MultiIndex)), "brush", "dataZoom");
+	}
 
-
-
+	private void RegisterSeriesEnums()
+	{
 		AddMappedEnumType(new MappedEnumType("layout", typeof(TreeLayout)), "TreeSeries");
 		AddMappedEnumType(new MappedEnumType("edgeShape", typeof(TreeEdgeShape)), "TreeSeries");
-
 		AddMappedEnumType(new MappedEnumType("funnelAlign", typeof(FunnelAlign)), "FunnelSeries");
-
 		AddMappedEnumType(new MappedEnumType("nodeAlign", typeof(SankeyNodeAlign)), "SankeySeries");
-
 		AddMappedEnumType(new MappedEnumType("layout", typeof(GraphLayout)), "GraphSeries");
-
 		AddMappedEnumType(new MappedEnumType("nodeClick", typeof(SunburstNodeClick)), "SunburstSeries");
-
 		AddMappedEnumType(new MappedEnumType("symbolRepeatDirection", typeof(StartOrEnd)), "PictorialBarSeries", "PictorialBarSeriesData");
 		AddMappedEnumType(new MappedEnumType("symbolPosition", typeof(StartOrEndOrCenter)), "PictorialBarSeries", "PictorialBarSeriesData");
 		AddMappedEnumType(new MappedEnumType("symbolRepeat", typeof(PictorialSymbolRepeat)), "PictorialBarSeries", "PictorialBarSeriesData");
-
 		AddMappedEnumType(new MappedEnumType("effectType", typeof(ScatterEffectType)), "EffectScatterSeries");
-
 		AddMappedEnumType(new MappedEnumType("roseType", typeof(PieRoseType)), "PieSeries");
 		AddMappedEnumType(new MappedEnumType("radius", typeof(CircleRadius)), "PieSeries");
 		AddMappedEnumType(new MappedEnumType("center", typeof(CircleRadius)), "PieSeries");
-
 		AddMappedEnumType(new MappedEnumType("filterMode", typeof(DataZoomFilterMode)), "InsideDataZoom", "SliderDataZoom");
 		AddMappedEnumType(new MappedEnumType("zoomOnMouseWheel", typeof(DataZoomOnMouse)), "InsideDataZoom");
 		AddMappedEnumType(new MappedEnumType("moveOnMouseMove", typeof(DataZoomOnMouse)), "InsideDataZoom");

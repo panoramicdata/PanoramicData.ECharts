@@ -11,12 +11,8 @@
 //   gulp
 
 var path = require("path"),
-  rename = require("gulp-rename"),
   clean = require("gulp-clean"),
   gulp = require("gulp"),
-  sass = require("gulp-sass")(require("sass")),
-  postcss = require("gulp-postcss"),
-  cleancss = require("gulp-clean-css"),
   concat = require("gulp-concat"),
   minify = require("gulp-minify");
 var exec = require("child_process").exec;
@@ -61,7 +57,7 @@ gulp.task("buildJsBundle", () => {
 gulp.task("publishLocal", function (callback) {
   exec(
     "Powershell.exe -executionpolicy remotesigned . .\\publish_local.ps1 -Push:1",
-    function (err, stdout, stderr) {
+    function (err, stdout) {
       console.log(stdout);
       callback(err);
     },

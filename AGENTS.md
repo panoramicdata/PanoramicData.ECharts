@@ -57,8 +57,7 @@ This is PanoramicData.ECharts (Vizor ECharts), a Blazor component library that p
 
 ### Publishing Workflow
 - **Default publishing**: Run `Publish.ps1` without options by default; add options only when the user requests them.
-- Quick publish script (`Quick-Publish.ps1`) available for rapid iterations
-- See `PUBLISH_GUIDE.md` for detailed publishing instructions
+- Detailed publishing instructions are in the publishing guide at the repository root
 
 ### Repository Information
 - Primary repository: https://github.com/panoramicdata/vizor-echarts

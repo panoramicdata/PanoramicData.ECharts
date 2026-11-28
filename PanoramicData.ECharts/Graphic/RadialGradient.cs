@@ -11,13 +11,23 @@ public class RadialGradient : Gradient
 	/// <inheritdoc/>
 	public override string Type => "radial";
 
-	/// <summary>Creates a <see cref="RadialGradient"/> with a center point, radius, and optional color stops.</summary>
+	/// <summary>Creates a <see cref="RadialGradient"/> with a center point, radius and no color stops.</summary>
+	public RadialGradient(double x, double y, double r) : this(x, y, r, null, null)
+	{
+	}
+
+	/// <summary>Creates a <see cref="RadialGradient"/> with a center point, radius and color stops.</summary>
+	public RadialGradient(double x, double y, double r, GradientColorStop[]? colorStops) : this(x, y, r, colorStops, null)
+	{
+	}
+
+	/// <summary>Creates a <see cref="RadialGradient"/> with a center point, radius, color stops and a coordinate space.</summary>
 	/// <param name="x">The x-coordinate of the gradient center (0-1 or pixel, depending on <paramref name="global"/>).</param>
 	/// <param name="y">The y-coordinate of the gradient center.</param>
 	/// <param name="r">The radius of the gradient.</param>
 	/// <param name="colorStops">The color stops defining gradient colors and positions.</param>
 	/// <param name="global">Whether coordinates are in global pixel space.</param>
-	public RadialGradient(double x, double y, double r, GradientColorStop[]? colorStops = null, bool? global = null)
+	public RadialGradient(double x, double y, double r, GradientColorStop[]? colorStops, bool? global)
 	{
 		X = x;
 		Y = y;
