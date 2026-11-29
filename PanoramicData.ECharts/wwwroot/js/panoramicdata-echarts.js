@@ -116,6 +116,8 @@ window.panoramicDataECharts = {
         console.log(item);
       }
 
+      // fetch is a baseline browser API; Opera Mini is not a supported target
+      // eslint-disable-next-line compat/compat
       const response = await fetch(item.url, item.options);
       if (!response.ok) {
         throw new Error("Failed to fetch external chart data: url=" + item.url);
