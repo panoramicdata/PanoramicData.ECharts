@@ -305,7 +305,6 @@ internal abstract class BasePhase
 			Console.WriteLine($"\tA: {propNamesA}");
 			Console.WriteLine($"\tB: {propNamesB}");
 
-			//TODO return false;
 		}
 
 		return true;

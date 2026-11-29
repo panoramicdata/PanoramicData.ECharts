@@ -106,9 +106,7 @@ internal class ObjectTypeClassGenerator
 		}
 		else if (defaultValue is double d)
 		{
-			// Exact comparison is intended: this asks whether d has any fractional part at all.
-			// A tolerance would misclassify small-but-real fractions such as 0.0001 as integers.
-			if ((d - (int)d) != 0) // NOSONAR S1244
+			if (!double.IsInteger(d))
 			{
 				// doubles with fractional part --> always write .
 				return $" = {d.ToString(System.Globalization.CultureInfo.InvariantCulture)};";
