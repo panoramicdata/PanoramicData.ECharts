@@ -78,8 +78,29 @@ jobs:
       with:
         dotnet-version: 11.0.x
 
+    - name: Build demo app and tests
+      run: |
+        dotnet build PanoramicData.ECharts.Demo/PanoramicData.ECharts.Demo.csproj --configuration Debug
+        dotnet build PanoramicData.ECharts.Test/PanoramicData.ECharts.Test.csproj --configuration Debug
+
+    - name: Install Playwright Chromium
+      run: pwsh PanoramicData.ECharts.Test/bin/Debug/net11.0/playwright.ps1 install --with-deps chromium
+
+    - name: Start demo app
+      run: |
+        ASPNETCORE_ENVIRONMENT=Development nohup dotnet run --project PanoramicData.ECharts.Demo --no-build --configuration Debug --urls http://localhost:5185 > demo.log 2>&1 &
+        for i in $(seq 1 60); do
+          if curl --silent --fail http://localhost:5185/example > /dev/null; then echo "Demo app ready after ${i}s"; exit 0; fi
+          sleep 1
+        done
+        echo 'Demo app did not start within 60s'; cat demo.log; exit 1
+
     - name: Run tests with coverage
-      run: dotnet test --project PanoramicData.ECharts.Test/PanoramicData.ECharts.Test.csproj --coverage --coverage-output-format cobertura --coverage-output coverage.cobertura.xml
+      run: dotnet test --project PanoramicData.ECharts.Test/PanoramicData.ECharts.Test.csproj --no-build --configuration Debug --coverage --coverage-output-format cobertura --coverage-output coverage.cobertura.xml
+
+    - name: Show demo app log on failure
+      if: failure()
+      run: cat demo.log || true
 
     - name: Upload coverage to Codacy
       continue-on-error: true
