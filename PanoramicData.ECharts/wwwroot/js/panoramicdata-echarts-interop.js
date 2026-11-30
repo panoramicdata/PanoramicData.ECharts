@@ -186,34 +186,27 @@ window.panoramicDataECharts = {
       }
     }
   },
-  initChart: async function (
-    id,
-    theme,
-    initOptions,
-    chartOptions,
-    mapOptions,
-    fetchOptions,
-  ) {
+  initChart: async function (id, theme, initOpt, chartOpt, mapOpt, fetchOpt) {
     var chart = echarts.init(
       document.getElementById(id),
       theme,
-      JSON.parse(initOptions),
+      JSON.parse(initOpt),
     );
     panoramicDataECharts.charts.set(id, chart);
 
     // show loading animation
     chart.showLoading();
 
-    if (chartOptions == null) return;
+    if (chartOpt == null) return;
 
     // fetch external data if needed
-    await panoramicDataECharts.fetchExternalData(chart, fetchOptions);
+    await panoramicDataECharts.fetchExternalData(chart, fetchOpt);
 
     // register GEO maps
-    await panoramicDataECharts.registerMaps(chart, mapOptions);
+    await panoramicDataECharts.registerMaps(chart, mapOpt);
 
     // parse the options, resolving function and data source markers
-    var parsedOptions = panoramicDataECharts.parseOptions(chartOptions);
+    var parsedOptions = panoramicDataECharts.parseOptions(chartOpt);
 
     if (panoramicDataECharts.logging) {
       console.log("CHART");
