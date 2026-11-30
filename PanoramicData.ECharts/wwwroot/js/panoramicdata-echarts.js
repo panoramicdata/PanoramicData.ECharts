@@ -186,14 +186,7 @@ window.panoramicDataECharts = {
       }
     }
   },
-  initChart: async function (
-    id,
-    theme,
-    initOptions,
-    chartOptions,
-    mapOptions,
-    fetchOptions,
-  ) {
+  initChart: async function (id, theme, initOptions, chartOptions, mapOptions, fetchOptions) {
     var chart = echarts.init(
       document.getElementById(id),
       theme,

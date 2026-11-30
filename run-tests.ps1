@@ -46,15 +46,10 @@ $elapsed = 0
 $ready = $false
 
 while ($elapsed -lt $timeout) {
-    try {
-        $response = Invoke-WebRequest -Uri "http://localhost:5185" -TimeoutSec 2 -UseBasicParsing -ErrorAction SilentlyContinue
-        if ($response.StatusCode -eq 200) {
-            $ready = $true
-            break
-        }
-    }
-    catch {
-        Write-Verbose "Server not ready yet: $($_.Exception.Message)"
+    $response = Invoke-WebRequest -Uri "http://localhost:5185" -TimeoutSec 2 -UseBasicParsing -ErrorAction SilentlyContinue
+    if ($response.StatusCode -eq 200) {
+        $ready = $true
+        break
     }
     
     Start-Sleep -Seconds 2
